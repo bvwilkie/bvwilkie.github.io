@@ -299,303 +299,301 @@
         </style>
     </head>
     <body>
-        < class="container">
-            <div class="header">
-                <h1>Estate Costs Calculator (Vic.)</h1>
-                <p>
-                    Administration &amp; Probate Rules 2023<br />Practitioners
-                    Remuneration Order 2026
-                </p>
-            </div>
-
-            <h2 class="section-title">Requirements</h2>
-            <div class="form-group">
-                <label>Is Probate or Letters of Administration Required?</label>
-                <div class="toggle-selector">
-                    <div
-                        id="probateYes"
-                        class="toggle-btn active"
-                        onclick="toggleProbateRequired(true)"
-                    >
-                        Yes
-                    </div>
-                    <div
-                        id="probateNo"
-                        class="toggle-btn"
-                        onclick="toggleProbateRequired(false)"
-                    >
-                        No
-                    </div>
+            <div class="container">
+                <div class="header">
+                    <h1>Estate Costs Calculator (Vic.)</h1>
+                    <p>
+                        Administration &amp; Probate Rules 2023<br />Practitioners
+                        Remuneration Order 2026
+                    </p>
                 </div>
-            </div>
 
-            <div id="probateInputsWrapper" class="conditional-section">
-                <h2 class="section-title">Estate Values</h2>
-                < class="form-group">
-                    <label for="grossValue">Gross Value of Estate</label>
-                    <div class="input-wrapper">
-                        <input
-                            type="number"
-                            id="grossValue"
-                            placeholder="0.00"
-                            inputmode="decimal"
-                            oninput="calculateAll()"
-                        />
-                    </div>
-                    <div
-                        style="
-                            font-size: 0.8rem;
-                            color: #718096;
-                            margin-top: 4px;
-                            padding-left: 2px;
-                        "
-                    >
-                        Used to calculate professional fees for obtaining a grant of representation.
-                    </div>
-
-                </div>
+                <h2 class="section-title">Requirements</h2>
                 <div class="form-group">
-                    <label for="vicAssets"
-                        >Gross Value of Victorian Assets</label
-                    >
-                    <div class="input-wrapper">
-                        <input
-                            type="number"
-                            id="vicAssets"
-                            placeholder="0.00"
-                            inputmode="decimal"
-                            oninput="calculateAll()"
-                        />
-                    </div>
-                    <div
-                        style="
-                            font-size: 0.8rem;
-                            color: #718096;
-                            margin-top: 4px;
-                            padding-left: 2px;
-                        "
-                    >
-                        Used to calculate the probate office filing fees.
-                    </div>
-                </div>
-
-            </div>
-
-            <h2 class="section-title">Estate Administration Fees</h2>
-            <div class="form-group">
-                <label for="proAdminFee"
-                    >Estimated Fees Under PRO (Excl. GST)</label
-                >
-                <div class="input-wrapper">
-                    <input
-                        type="number"
-                        id="proAdminFee"
-                        placeholder="0.00"
-                        inputmode="decimal"
-                        oninput="calculateAll()"
-                    />
-                </div>
-                <div
-                    style="
-                        font-size: 0.8rem;
-                        color: #718096;
-                        margin-top: 4px;
-                        padding-left: 2px;
-                    "
-                >
-                    Covers all other estate administration work, excluding obtaining a grant of representation.
-                </div>
-            </div>
-
-            <div id="transmissionSectionWrapper" class="conditional-section">
-                <h2 class="section-title">Transmission Applications</h2>
-                <div class="selection-options-group">
-                    <label
-                        class="selection-card"
-                        id="optTransNone"
-                        for="transNone"
-                    >
-                        <input
-                            type="radio"
-                            name="transmission"
-                            id="transNone"
-                            value="none"
-                            checked
-                            onchange="selectTransmission()"
-                        />
-                        <span>
-                            <span class="opt-label-text"
-                                >No Transmission Application</span
-                            >
-                            <span class="opt-label-sub"
-                                >No PEXA or titles office fees apply</span
-                            >
-                        </span>
-                    </label>
-
-                    <label
-                        class="selection-card"
-                        id="optTransSingle"
-                        for="transSingle"
-                    >
-                        <input
-                            type="radio"
-                            name="transmission"
-                            id="transSingle"
-                            value="single"
-                            onchange="selectTransmission()"
-                        />
-                        <span>
-                            <span class="opt-label-text"
-                                >Transmission Application — Single Title</span
-                            >
-                            <span class="opt-label-sub"
-                                >PEXA $46.20 (inc. GST) &nbsp;·&nbsp; titles
-                                office $46.80 (inc. GST)</span
-                            >
-                        </span>
-                    </label>
-
-                    <label
-                        class="selection-card"
-                        id="optTransMultiple"
-                        for="transMultiple"
-                    >
-                        <input
-                            type="radio"
-                            name="transmission"
-                            id="transMultiple"
-                            value="multiple"
-                            onchange="selectTransmission()"
-                        />
-                        <span>
-                            <span class="opt-label-text"
-                                >Transmission Application — Multiple
-                                Titles</span
-                            >
-                            <span class="opt-label-sub"
-                                >PEXA $67.54 (inc. GST) &nbsp;·&nbsp; titles
-                                office $46.80 × no. of titles</span
-                            >
-                        </span>
-                    </label>
-                </div>
-
-                <div class="lpr-fields" id="lprFields">
-                    <div class="form-group">
-                        <label for="titleCount">Number of Titles</label>
-                        <div class="input-wrapper">
-                            <input
-                                type="number"
-                                id="titleCount"
-                                placeholder="2"
-                                inputmode="numeric"
-                                min="2"
-                                style="padding-left: 14px"
-                                oninput="calculateAll()"
-                            />
+                    <label>Is Probate or Letters of Administration Required?</label>
+                    <div class="toggle-selector">
+                        <div
+                            id="probateYes"
+                            class="toggle-btn active"
+                            onclick="toggleProbateRequired(true)"
+                        >
+                            Yes
+                        </div>
+                        <div
+                            id="probateNo"
+                            class="toggle-btn"
+                            onclick="toggleProbateRequired(false)"
+                        >
+                            No
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <h2 class="section-title">Survivorship Applications</h2>
-            <div class="selection-options-group">
-                <label
-                    class="selection-card"
-                    id="optSurvivorship"
-                    for="chkSurvivorship"
-                >
-                    <input
-                        type="checkbox"
-                        id="chkSurvivorship"
-                        onchange="toggleSurvivorshipSelection()"
-                    />
-                    <span>
-                        <span class="opt-label-text"
-                            >Application by Surviving Proprietor</span
+                <div id="probateInputsWrapper" class="conditional-section">
+                    <h2 class="section-title">Estate Values</h2>
+                    <div class="form-group">
+                        <label for="grossValue">Gross Value of Estate</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="grossValue"
+                                placeholder="0.00"
+                                inputmode="decimal"
+                                oninput="calculateAll()"
+                            />
+                        </div>
+                        <div
+                            style="
+                                font-size: 0.8rem;
+                                color: #718096;
+                                margin-top: 4px;
+                                padding-left: 2px;
+                            "
                         >
-                        <span class="opt-label-sub"
-                            >PEXA $46.20 (inc. GST) &nbsp;·&nbsp; titles office
-                            $46.80 (inc. GST)</span
+                            Used to calculate professional fees for obtaining a grant of representation.
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="vicAssets"
+                            >Gross Value of Victorian Assets</label
                         >
-                    </span>
-                </label>
-            </div>
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="vicAssets"
+                                placeholder="0.00"
+                                inputmode="decimal"
+                                oninput="calculateAll()"
+                            />
+                        </div>
+                        <div
+                            style="
+                                font-size: 0.8rem;
+                                color: #718096;
+                                margin-top: 4px;
+                                padding-left: 2px;
+                            "
+                        >
+                            Used to calculate the probate office filing fees.
+                        </div>
+                    </div>
+                </div>
 
-            <div class="results">
-                <div class="result-row dynamic-probate-row">
-                    <span>Probate / Admin Fee (Rules 2023):</span>
-                    <span class="value" id="remunerationOut">$0.00</span>
+                <h2 class="section-title">Estate Administration Fees</h2>
+                <div class="form-group">
+                    <label for="proAdminFee"
+                        >Estimated Fees Under PRO (Excl. GST)</label
+                    >
+                    <div class="input-wrapper">
+                        <input
+                            type="number"
+                            id="proAdminFee"
+                            placeholder="0.00"
+                            inputmode="decimal"
+                            oninput="calculateAll()"
+                        />
+                    </div>
+                    <div
+                        style="
+                            font-size: 0.8rem;
+                            color: #718096;
+                            margin-top: 4px;
+                            padding-left: 2px;
+                        "
+                    >
+                        Covers all other estate administration work, excluding obtaining a grant of representation.
+                    </div>
                 </div>
-                <div class="result-row sub-gst dynamic-probate-row">
-                    <span>+ 10% GST:</span>
-                    <span class="value" id="remunerationGstOut">$0.00</span>
+
+                <div id="transmissionSectionWrapper" class="conditional-section">
+                    <h2 class="section-title">Transmission Applications</h2>
+                    <div class="selection-options-group">
+                        <label
+                            class="selection-card"
+                            id="optTransNone"
+                            for="transNone"
+                        >
+                            <input
+                                type="radio"
+                                name="transmission"
+                                id="transNone"
+                                value="none"
+                                checked
+                                onchange="selectTransmission()"
+                            />
+                            <span>
+                                <span class="opt-label-text"
+                                    >No Transmission Application</span
+                                >
+                                <span class="opt-label-sub"
+                                    >No PEXA or titles office fees apply</span
+                                >
+                            </span>
+                        </label>
+
+                        <label
+                            class="selection-card"
+                            id="optTransSingle"
+                            for="transSingle"
+                        >
+                            <input
+                                type="radio"
+                                name="transmission"
+                                id="transSingle"
+                                value="single"
+                                onchange="selectTransmission()"
+                            />
+                            <span>
+                                <span class="opt-label-text"
+                                    >Transmission Application — Single Title</span
+                                >
+                                <span class="opt-label-sub"
+                                    >PEXA $46.20 (inc. GST) &nbsp;·&nbsp; titles
+                                    office $46.80 (inc. GST)</span
+                                >
+                            </span>
+                        </label>
+
+                        <label
+                            class="selection-card"
+                            id="optTransMultiple"
+                            for="transMultiple"
+                        >
+                            <input
+                                type="radio"
+                                name="transmission"
+                                id="transMultiple"
+                                value="multiple"
+                                onchange="selectTransmission()"
+                            />
+                            <span>
+                                <span class="opt-label-text"
+                                    >Transmission Application — Multiple
+                                    Titles</span
+                                >
+                                <span class="opt-label-sub"
+                                    >PEXA $67.54 (inc. GST) &nbsp;·&nbsp; titles
+                                    office $46.80 × no. of titles</span
+                                >
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="lpr-fields" id="lprFields">
+                        <div class="form-group">
+                            <label for="titleCount">Number of Titles</label>
+                            <div class="input-wrapper">
+                                <input
+                                    type="number"
+                                    id="titleCount"
+                                    placeholder="2"
+                                    inputmode="numeric"
+                                    min="2"
+                                    style="padding-left: 14px"
+                                    oninput="calculateAll()"
+                                />
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <h2 class="section-title">Survivorship Applications</h2>
+                <div class="selection-options-group">
+                    <label
+                        class="selection-card"
+                        id="optSurvivorship"
+                        for="chkSurvivorship"
+                    >
+                        <input
+                            type="checkbox"
+                            id="chkSurvivorship"
+                            onchange="toggleSurvivorshipSelection()"
+                        />
+                        <span>
+                            <span class="opt-label-text"
+                                >Application by Surviving Proprietor</span
+                            >
+                            <span class="opt-label-sub"
+                                >PEXA $46.20 (inc. GST) &nbsp;·&nbsp; titles office
+                                $46.80 (inc. GST)</span
+                            >
+                        </span>
+                    </label>
+                </div>
+
+                <div class="results">
+                    <div class="result-row dynamic-probate-row">
+                        <span>Probate / Admin Fee (Rules 2023):</span>
+                        <span class="value" id="remunerationOut">$0.00</span>
+                    </div>
+                    <div class="result-row sub-gst dynamic-probate-row">
+                        <span>+ 10% GST:</span>
+                        <span class="value" id="remunerationGstOut">$0.00</span>
+                    </div>
+                    <div
+                        class="result-row sub-gst dynamic-probate-row"
+                        style="
+                            margin-top: -6px;
+                            margin-bottom: 12px;
+                            font-style: italic;
+                            font-size: 0.78rem;
+                        "
+                    >
+                        Calculated via statutory scale on the gross global estate
+                        value.
+                    </div>
+
+                    <div class="result-row">
+                        <span>Estate Administration Fees (PRO):</span>
+                        <span class="value" id="adminFeesOut">$0.00</span>
+                    </div>
+                    <div class="result-row sub-gst">
+                        <span>+ 10% GST:</span>
+                        <span class="value" id="adminGstOut">$0.00</span>
+                    </div>
+
+                    <div class="result-row dynamic-probate-row">
+                        <span>RedCrest Advertisement Fee:</span>
+                        <span class="value" id="advertisementFeeOut">$0.00</span>
+                    </div>
+                    <div class="result-row dynamic-probate-row">
+                        <span>RedCrest Filing Fee:</span>
+                        <span class="value" id="filingFeeOut">$0.00</span>
+                    </div>
+
+                    <div class="dealing-result-rows" id="dealingResultRows">
+                        <div class="result-row">
+                            <span>PEXA Disbursements (inc. GST):</span>
+                            <span class="value" id="pexaOut">$0.00</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Land Titles Office Fees (inc. GST):</span>
+                            <span class="value" id="ltoOut">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="result-row total">
+                        <span>Total Estimated Cost (inc. GST):</span>
+                        <span class="value" id="totalOut">$0.00</span>
+                    </div>
+                </div>
+
                 <div
-                    class="result-row sub-gst dynamic-probate-row"
                     style="
-                        margin-top: -6px;
-                        margin-bottom: 12px;
-                        font-style: italic;
-                        font-size: 0.78rem;
+                        margin-top: 28px;
+                        padding-top: 14px;
+                        border-top: 1px solid #e2e8f0;
+                        text-align: center;
+                        font-size: 0.75rem;
+                        color: #a0aec0;
+                        line-height: 1.6;
                     "
                 >
-                    Calculated via statutory scale on the gross global estate
-                    value.
-                </div>
-
-                <div class="result-row">
-                    <span>Estate Administration Fees (PRO):</span>
-                    <span class="value" id="adminFeesOut">$0.00</span>
-                </div>
-                <div class="result-row sub-gst">
-                    <span>+ 10% GST:</span>
-                    <span class="value" id="adminGstOut">$0.00</span>
-                </div>
-
-                <div class="result-row dynamic-probate-row">
-                    <span>RedCrest Advertisement Fee:</span>
-                    <span class="value" id="advertisementFeeOut">$0.00</span>
-                </div>
-                <div class="result-row dynamic-probate-row">
-                    <span>RedCrest Filing Fee:</span>
-                    <span class="value" id="filingFeeOut">$0.00</span>
-                </div>
-
-                <div class="dealing-result-rows" id="dealingResultRows">
-                    <div class="result-row">
-                        <span>PEXA Disbursements (inc. GST):</span>
-                        <span class="value" id="pexaOut">$0.00</span>
-                    </div>
-                    <div class="result-row">
-                        <span>Land Titles Office Fees (inc. GST):</span>
-                        <span class="value" id="ltoOut">$0.00</span>
-                    </div>
-                </div>
-
-                <div class="result-row total">
-                    <span>Total Estimated Cost (inc. GST):</span>
-                    <span class="value" id="totalOut">$0.00</span>
+                    © Benjamin Wilkie 2026. All rights reserved. For informational
+                    purposes only. Verify all fees. Not legal advice. Fees current
+                    as at 17 July 2026.
                 </div>
             </div>
-
-            <div
-                style="
-                    margin-top: 28px;
-                    padding-top: 14px;
-                    border-top: 1px solid #e2e8f0;
-                    text-align: center;
-                    font-size: 0.75rem;
-                    color: #a0aec0;
-                    line-height: 1.6;
-                "
-            >
-                © Benjamin Wilkie 2026. All rights reserved. For informational
-                purposes only. Verify all fees. Not legal advice. Fees current
-                as at 17 July 2026.
-            </div>
-        </div>
 
         <script>
             const PEXA_SINGLE = 46.2;
